@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Outfit</title>
+</head>
+<body>
+    <h2>Create New Outfit</h2>
+    <form th:action="@{/outfit/add}" th:object="${outfit}" method="post">
+        <div>
+            <label for="name">Outfit Name:</label>
+            <input type="text" id="name" th:field="*{name}" />
+        </div>
+        <div>
+            <label for="isPublic">Public:</label>
+            <input type="checkbox" id="isPublic" th:field="*{isPublic}" />
+        </div>
+        <div>
+            <label>Select Clothes:</label>
+            <div th:each="clothing : ${clothingList}">
+                <input type="checkbox" th:id="${'clothing_' + clothing.id}" th:name="clothingIds" th:value="${clothing.id}" />
+                <label th:for="${'clothing_' + clothing.id}" th:text="${clothing.type + ' (' + clothing.color + ')'}"></label>
+            </div>
+        </div>
+        <div>
+            <button type="submit">Create Outfit</button>
+        </div>
+    </form>
+</body>
+</html>

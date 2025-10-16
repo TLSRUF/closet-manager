@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Laundry List</title>
+</head>
+<body>
+    <h2>Laundry Schedule</h2>
+    <a href="/laundry/add">Add Laundry Schedule</a>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Clothing</th>
+                <th>Laundry Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="laundry : ${laundryList}">
+                <td th:text="${laundry.id}"></td>
+                <td th:text="${laundry.clothingId}"></td>
+                <td th:text="${laundry.laundryDate}"></td>
+                <td>
+                    <a th:href="@{/laundry/edit/{id}(id=${laundry.id})}">Edit</a>
+                    <a th:href="@{/laundry/delete/{id}(id=${laundry.id})}">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

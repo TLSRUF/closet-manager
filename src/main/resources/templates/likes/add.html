@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Like</title>
+</head>
+<body>
+    <h2>Add New Like</h2>
+    <form th:action="@{/likes/add}" th:object="${likes}" method="post">
+        <div>
+            <label for="postId">Post:</label>
+            <select id="postId" th:field="*{postId}">
+                <option th:each="post : ${postList}" th:value="${post.id}" th:text="${post.title}"></option>
+            </select>
+        </div>
+        <div>
+            <button type="submit">Add Like</button>
+        </div>
+    </form>
+</body>
+</html>

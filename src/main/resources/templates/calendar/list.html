@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Calendar List</title>
+</head>
+<body>
+    <h2>My Calendar</h2>
+    <a href="/calendar/add">Add Calendar Entry</a>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Outfit</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="calendar : ${calendarList}">
+                <td th:text="${calendar.id}"></td>
+                <td th:text="${calendar.date}"></td>
+                <td th:text="${calendar.outfitId}"></td>
+                <td>
+                    <a th:href="@{/calendar/edit/{id}(id=${calendar.id})}">Edit</a>
+                    <a th:href="@{/calendar/delete/{id}(id=${calendar.id})}">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

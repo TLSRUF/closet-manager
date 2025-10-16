@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Calendar Entry</title>
+</head>
+<body>
+    <h2>Edit Calendar Entry</h2>
+    <form th:action="@{/calendar/edit/{id}(id=${calendar.id})}" th:object="${calendar}" method="post">
+        <div>
+            <label for="date">Date:</label>
+            <input type="date" id="date" th:field="*{date}" />
+        </div>
+        <div>
+            <label for="outfitId">Outfit:</label>
+            <select id="outfitId" th:field="*{outfitId}">
+                <option th:each="outfit : ${outfitList}" th:value="${outfit.id}" th:text="${outfit.name}" th:selected="${outfit.id == calendar.outfitId}"></option>
+            </select>
+        </div>
+        <div>
+            <button type="submit">Update Entry</button>
+        </div>
+    </form>
+</body>
+</html>

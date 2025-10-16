@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Laundry Schedule</title>
+</head>
+<body>
+    <h2>Add Laundry Schedule</h2>
+    <form th:action="@{/laundry/add}" th:object="${laundry}" method="post">
+        <div>
+            <label for="clothingId">Clothing:</label>
+            <select id="clothingId" th:field="*{clothingId}">
+                <option th:each="clothing : ${clothingList}" th:value="${clothing.id}" th:text="${clothing.type + ' (' + clothing.color + ')'}"></option>
+            </select>
+        </div>
+        <div>
+            <label for="laundryDate">Laundry Date:</label>
+            <input type="date" id="laundryDate" th:field="*{laundryDate}" />
+        </div>
+        <div>
+            <button type="submit">Add Schedule</button>
+        </div>
+    </form>
+</body>
+</html>

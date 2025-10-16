@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Likes List</title>
+</head>
+<body>
+    <h2>Likes</h2>
+    <a href="/likes/add">Add New Like</a>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User ID</th>
+                <th>Post ID</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="likes : ${likesList}">
+                <td th:text="${likes.id}"></td>
+                <td th:text="${likes.userId}"></td>
+                <td th:text="${likes.postId}"></td>
+                <td>
+                    <a th:href="@{/likes/delete/{id}(id=${likes.id})}">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

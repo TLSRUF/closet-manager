@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home</title>
+</head>
+<body>
+    <h2>Welcome to Closet Manager!</h2>
+    <p>You are logged in.</p>
+    
+    <h3>Navigation</h3>
+    <ul>
+        <li><a href="/clothing/list">My Clothing</a></li>
+        <li><a href="/outfit/list">My Outfits</a></li>
+        <li><a href="/calendar/list">My Calendar</a></li>
+        <li><a href="/laundry/list">Laundry Schedule</a></li>
+        <li><a href="/post/list">Community Posts</a></li>
+        <li><a href="/likes/list">My Likes</a></li>
+    </ul>
+
+    <form th:action="@{/logout}" method="post">
+        <input type="submit" value="Logout"/>
+    </form>
+</body>
+</html>
